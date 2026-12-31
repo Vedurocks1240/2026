@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jacking into 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0620;
+      --panel: #150c36;
+      --cyan: #2ff3ff;
+      --pink: #ff2bbd;
+      --yellow: #ffe45e;
+      --text: #e9e6ff;
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    html,
+    body {
+      overflow-x: clip;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 50% 18%, #2ff3ff18, transparent 45%),
+        radial-gradient(circle at 80% 10%, #ff2bbd1a, transparent 35%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Chakra Petch", sans-serif;
+    }
+
+    main {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.15rem;
+      padding: 2rem 1rem 3rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .grid {
+      position: fixed;
+      left: -50%;
+      right: -50%;
+      bottom: 0;
+      height: 45vh;
+      z-index: -1;
+      opacity: 0.35;
+      background:
+        linear-gradient(var(--pink) 2px, transparent 2px) 0 0 / 100% 40px,
+        linear-gradient(90deg, var(--pink) 2px, transparent 2px) 0 0 / 60px 100%;
+      transform: perspective(300px) rotateX(55deg);
+      transform-origin: bottom;
+      animation: run 1.5s linear infinite;
+      mask-image: linear-gradient(to top, #000 55%, transparent 100%);
+    }
+
+    @keyframes run {
+      to {
+        background-position: 0 40px, 0 0;
+      }
+    }
+
+    .hud {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem 1rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      border: 1px solid #2ff3ff55;
+      background: #0a0620cc;
+      padding: 0.35rem 0.85rem;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 11vw, 7rem);
+      line-height: 0.98;
+      position: relative;
+      text-shadow: 0 0 24px var(--cyan);
+    }
+
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      animation: glitch 3.2s infinite steps(1);
+    }
+
+    .glitch::before {
+      color: var(--pink);
+    }
+
+    .glitch::after {
+      color: var(--cyan);
+      animation-delay: 0.12s;
+    }
+
+    @keyframes glitch {
+      0%, 91%, 100% {
+        transform: none;
+        opacity: 0;
+      }
+      92% {
+        transform: translate(-5px, 2px);
+        opacity: 0.8;
+      }
+      96% {
+        transform: translate(5px, -2px);
+        opacity: 0.8;
+      }
+    }
+
+    .subtitle {
+      max-width: 46ch;
+      color: #cfc9f5;
+    }
+
+    .timer {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.5rem;
+      width: min(100%, 640px);
+    }
+
+    .timer > div {
+      border: 1px solid var(--cyan);
+      padding: 0.85rem 0.25rem;
+      box-shadow: inset 0 0 18px #2ff3ff44;
+      background: #0a0620d9;
+    }
+
+    .timer b {
+      display: block;
+      font-size: clamp(1.7rem, 8.5vw, 4.4rem);
+      line-height: 1.05;
+      color: var(--yellow);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer span {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #b7b0e8;
+    }
+
+    .banner {
+      border: 2px solid var(--yellow);
+      background: var(--panel);
+      color: var(--yellow);
+      padding: 0.75rem 1.25rem;
+      box-shadow: 6px 6px 0 var(--pink);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    h2 {
+      color: var(--pink);
+      margin-top: 1.25rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .terminal {
+      width: min(100%, 440px);
+      border: 2px solid var(--pink);
+      background: var(--panel);
+      padding: 1.5rem;
+      display: grid;
+      gap: 0.75rem;
+      box-shadow: 8px 8px 0 var(--cyan);
+    }
+
+    .terminal-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .icon {
+      font-size: 4.5rem;
+      line-height: 1.1;
+    }
+
+    .meme-media {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--cyan);
+      background: #0a0620;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 0 14px #2ff3ff33;
+    .meme-media img,
+    .meme-media iframe {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 0;
+      display: block;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 0.6rem;
+      margin-top: 0.25rem;
+    }
+
+    button {
+      font: 700 0.95rem "Chakra Petch", sans-serif;
+      background: var(--yellow);
+      color: var(--bg);
+      border: 0;
+      padding: 0.78rem 0.9rem;
+      cursor: pointer;
+      transition: transform 120ms ease, filter 120ms ease;
+    }
+
+    button.secondary {
+      background: transparent;
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+    }
+
+    button:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--cyan);
+      outline-offset: 3px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .glitch::before,
+      .glitch::after {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="grid" aria-hidden="true"></div>
+
+    <div class="hud" aria-label="System status">
+      <span>NET // 2027</span>
+      <span id="tz-label">TZ // LOCAL</span>
+      <span id="link-status">SYNC // PENDING</span>
+    </div>
+
+    <h1 id="headline" class="glitch" data-text="LOADING 2027">LOADING 2027</h1>
+
+    <p id="subtitle" class="subtitle">Reality update installs at local midnight.</p>
+
+    <div id="done-banner" class="banner hidden" role="status">
+      2027 PATCH APPLIED — WELCOME TO THE NEXT CYCLE
+    </div>
+
+    <div id="timer" class="timer" role="timer" aria-label="Countdown to 2027">
+      <div>
+        <b id="days">--</b>
+        <span>days</span>
+      </div>
+      <div>
+        <b id="hours">--</b>
+        <span>hours</span>
+      </div>
+      <div>
+        <b id="minutes">--</b>
+        <span>minutes</span>
+      </div>
+      <div>
+        <b id="seconds">--</b>
+        <span>seconds</span>
+      </div>
+    </div>
+
+    <h2 id="memes-heading">Memes of 2026</h2>
+    <section
+      id="meme-terminal"
+      class="terminal"
+      aria-labelledby="memes-heading"
+      aria-live="polite"
+      tabindex="0"
+    >
+      <div class="terminal-meta">
+        <span>ARCHIVE.LOG</span>
+        <span id="meme-counter">01 / 06</span>
+      </div>
+      <div class="meme-media">
+        <img
+          id="meme-gif"
+          src="https://media.tenor.com/h2V8p8y3H8YAAAAC/akshay-kumar-scheme.gif"
+          alt="Indian meme GIF"
+          loading="lazy"
+        />
+        <iframe
+          id="meme-embed"
+          class="hidden"
+          title="YouTube Shorts meme"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <div id="meme-icon" class="icon hidden" aria-hidden="true"></div>
+      <h3 id="meme-name">Paisa Hi Paisa Hoga</h3>
+      <p id="meme-text">Me checking my bank account before 2027 starts: “25 din mein double.”</p>
+      <div class="actions">
+        <button id="prev-btn" type="button" class="secondary">Prev</button>
+        <button id="next-btn" type="button">Next meme</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const TARGET = new Date(2027, 0, 1).getTime(); // midnight in visitor's local time
+
+    const MEMES = [
+      {
+        icon: "🤑",
+        name: "Paisa Hi Paisa Hoga",
+        text: "Me planning my 2027 budget after doing zero savings in 2026.",
+        gif: "https://media.tenor.com/8v7Z2h3X0AAAAAC/paisa-hi-paisa-hoga-hera-pheri.gif",
+        alt: "Babu Rao and Raju celebrating money meme GIF"
+      },
+      {
+        icon: "😎",
+        name: "Khatam, Tata, Bye-Bye",
+        text: "Sending 2026 off at 11:59 PM with zero regrets.",
+        gif: "https://media.tenor.com/4q9Z5X8Y1AAAAAC/khatam-tata-bye-bye-rahul-gandhi.gif",
+        alt: "Khatam tata bye bye meme GIF"
+      },
+      {
+        icon: "🤔",
+        name: "Ye Kya Ho Raha Hai?",
+        text: "When you realize it’s already New Year’s Eve and you haven’t finished 2025’s goals.",
+        gif: "https://media.tenor.com/1s2V3X4Y5AAAAAC/baburao-ye-kya-ho-raha-hai.gif",
+        alt: "Confused Indian comedy reaction GIF"
+      },
+      {
+        icon: "🥳",
+        name: "Arey Kehna Kya Chahte Ho?",
+        text: "Reading everyone’s over-complicated 2027 New Year resolutions.",
+        gif: "https://media.tenor.com/6t7U8V9W0AAAAAC/kehna-kya-chahte-ho-3-idiots.gif",
+        alt: "Arey kehna kya chahte ho 3 Idiots meme GIF"
+      },
+      {
+        icon: "😴",
+        name: "Abhi Hum Zinda Hain",
+        text: "Me surviving 2026 on chai, deadlines, and sheer vibes.",
+        gif: "https://media.tenor.com/2b3C4D5E6AAAAAC/abhi-hum-zinda-hain-welcome.gif",
+        alt: "Abhi hum zinda hain Welcome movie meme GIF"
+      },
+      {
+        icon: "🙌",
+        name: "Babu Rao: Utha Le Re Baba",
+        text: "When relatives ask “Shaadi / placement / package kab?” right before midnight.",
+        gif: "https://media.tenor.com/9w8X7Y6Z5AAAAAC/utha-le-re-baba-baburao.gif",
+        alt: "Utha le re baba Hera Pheri meme GIF"
+      },
+      {
+        icon: "💸",
+        name: "Ravi Kishan: Money Follows My Brother",
+        text: "Manifesting 2027 energy: “I don't chase money, money follows my brother.”",
+        gif: "https://media.tenor.com/2b3C4D5E6AAAAAC/ravi-kishan-money.gif",
+        alt: "Ravi Kishan money follows my brother meme GIF"
+      },
+      {
+        icon: "🎬",
+        name: "Certified 2026 Short",
+        text: "Peak timeline energy before the clock hits midnight.",
+        embed: "https://www.youtube.com/embed/2MR__9AMbZw?rel=0",
+        alt: "YouTube Short meme embed"
+      },
+      {
+        icon: "🎮",
+        name: "We Got This Before GTA 6",
+        text: "2027 literally arrived before GTA 6. Unreal patch notes.",
+        gif: "https://media.tenor.com/4q9Z5X8Y1AAAAAC/before-gta-6.gif",
+        alt: "Before GTA 6 meme GIF"
+      }
+    ];
+
+    const tzLabel = document.getElementById("tz-label");
+    const linkStatus = document.getElementById("link-status");
+    const headline = document.getElementById("headline");
+    const subtitle = document.getElementById("subtitle");
+    const doneBanner = document.getElementById("done-banner");
+    const timerEl = document.getElementById("timer");
+    const daysEl = document.getElementById("days");
+    const hoursEl = document.getElementById("hours");
+    const minutesEl = document.getElementById("minutes");
+    const secondsEl = document.getElementById("seconds");
+
+    const memeTerminal = document.getElementById("meme-terminal");
+    const memeCounter = document.getElementById("meme-counter");
+    const memeGif = document.getElementById("meme-gif");
+    const memeEmbed = document.getElementById("meme-embed");
+    const memeIcon = document.getElementById("meme-icon");
+    const memeName = document.getElementById("meme-name");
+    const memeText = document.getElementById("meme-text");
+    const prevBtn = document.getElementById("prev-btn");
+    const nextBtn = document.getElementById("next-btn");
+
+    // Detect and display visitor timezone safely
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "LOCAL";
+      tzLabel.textContent = `TZ // ${tz}`;
+    } catch {
+      tzLabel.textContent = "TZ // LOCAL";
+    }
+
+    // Countdown update loop
+    function updateCountdown() {
+      const left = Math.max(0, TARGET - Date.now());
+      const totalSec = Math.floor(left / 1000);
+      const done = left === 0;
+
+      if (done) {
+        headline.textContent = "HAPPY 2027";
+        headline.setAttribute("data-text", "HAPPY 2027");
+        subtitle.textContent = "Upload complete. Go hug your people. 🎆";
+        linkStatus.textContent = "LINK // LIVE";
+        timerEl.classList.add("hidden");
+        doneBanner.classList.remove("hidden");
+        return;
+      }
+
+      const d = Math.floor(totalSec / 86400);
+      const h = Math.floor(totalSec / 3600) % 24;
+      const m = Math.floor(totalSec / 60) % 60;
+      const s = totalSec % 60;
+
+      daysEl.textContent = String(d).padStart(2, "0");
+      hoursEl.textContent = String(h).padStart(2, "0");
+      minutesEl.textContent = String(m).padStart(2, "0");
+      secondsEl.textContent = String(s).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 250);
+
+    // Meme terminal state and controls
+    let pick = 0;
+
+    function renderMeme() {
+      const meme = MEMES[pick];
+      memeCounter.textContent = `${String(pick + 1).padStart(2, "0")} / ${String(MEMES.length).padStart(2, "0")}`;
+      memeName.textContent = meme.name;
+      memeText.textContent = meme.text;
+      memeIcon.textContent = meme.icon;
+      memeIcon.classList.add("hidden");
+
+      if (meme.embed) {
+        memeGif.classList.add("hidden");
+        memeEmbed.classList.remove("hidden");
+        memeEmbed.src = meme.embed;
+        memeEmbed.title = meme.name;
+      } else {
+        memeEmbed.classList.add("hidden");
+        memeEmbed.src = "";
+        memeGif.classList.remove("hidden");
+        memeGif.alt = meme.alt;
+        memeGif.onerror = () => {
+          memeGif.classList.add("hidden");
+          memeIcon.classList.remove("hidden");
+        };
+        memeGif.src = meme.gif;
+      }
+    }
+
+    function stepMeme(delta) {
+      pick = (pick + delta + MEMES.length) % MEMES.length;
+      renderMeme();
+    }
+
+    prevBtn.addEventListener("click", () => stepMeme(-1));
+    nextBtn.addEventListener("click", () => stepMeme(1));
+
+    memeTerminal.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") stepMeme(1);
+      if (e.key === "ArrowLeft") stepMeme(-1);
+    });
+
+    renderMeme();
+  </script>
+</body>
+</html>
