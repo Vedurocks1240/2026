@@ -1,0 +1,22 @@
+@import url("https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&display=swap");
+:root { --bg:#0a0620; --cyan:#2ff3ff; --pink:#ff2bbd; --yellow:#ffe45e; --text:#e9e6ff; color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--text); font-family: "Chakra Petch", sans-serif; }
+main { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.25rem; padding: 2rem 1rem; text-align: center; overflow: hidden; }
+.grid { position: fixed; left: -50%; right: -50%; bottom: 0; height: 45vh; z-index: -1; opacity: .35;
+  background: linear-gradient(var(--pink) 2px, transparent 2px) 0 0/100% 40px, linear-gradient(90deg, var(--pink) 2px, transparent 2px) 0 0/60px 100%;
+  transform: perspective(300px) rotateX(55deg); transform-origin: bottom; animation: run 1.5s linear infinite; }
+@keyframes run { to { background-position: 0 40px, 0 0; } }
+h1 { font-size: clamp(2.4rem, 11vw, 7rem); position: relative; text-shadow: 0 0 24px var(--cyan); }
+.glitch::before, .glitch::after { content: attr(data-text); position: absolute; inset: 0; opacity: .7; animation: glitch 3s infinite steps(1); }
+.glitch::before { color: var(--pink); } .glitch::after { color: var(--cyan); animation-delay: .1s; }
+@keyframes glitch { 0%,100% { transform: none; opacity: 0; } 92% { transform: translate(-5px,2px); opacity: .8; } 96% { transform: translate(5px,-2px); opacity: .8; } }
+.timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; width: min(100%, 640px); }
+.timer div { border: 1px solid var(--cyan); padding: .8rem 0; box-shadow: inset 0 0 18px #2ff3ff44; background: var(--bg); }
+.timer b { display: block; font-size: clamp(1.8rem, 9vw, 4.5rem); color: var(--yellow); font-variant-numeric: tabular-nums; }
+h2 { color: var(--pink); margin-top: 1.5rem; }
+.terminal { width: min(100%, 420px); border: 2px solid var(--pink); background: #150c36; padding: 1.5rem; display: grid; gap: .75rem; box-shadow: 8px 8px 0 var(--cyan); }
+.icon { font-size: 4.5rem; }
+button { font: 700 1rem "Chakra Petch", sans-serif; background: var(--yellow); color: var(--bg); border: 0; padding: .8rem; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { * , *::before, *::after { animation: none !important; } .glitch::before, .glitch::after { display: none; } }
